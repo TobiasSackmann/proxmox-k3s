@@ -5,3 +5,4 @@ terraform.*
 *.log
 *.csv
 inventory.yml
+setup/private-recovery/
