@@ -8,14 +8,12 @@ variable "proxmox_api_token_id" {
   description = "API Token ID"
   type        = string
   sensitive   = true
-  default     = "example@pam!terraform"
 }
 
 variable "proxmox_api_token_secret" {
   description = "Proxmox API Token Secret"
   type        = string
   sensitive   = true
-  default     = "somereall-ygoo-dsec-ret0-foofoofoofoo"
 }
 
 variable "public_ssh_keys" {
@@ -54,7 +52,6 @@ variable "password" {
   description = "The Password for the created VM user"
   type        = string
   sensitive   = true
-  default     = "password"
 }
 
 variable "nameserver" {
