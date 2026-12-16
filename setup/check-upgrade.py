@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Read-only health check and Traefik migration inventory; excludes MLflow."""
+"""Read-only health check and Traefik migration inventory."""
 import json
 import subprocess
 import time
@@ -17,8 +17,6 @@ while True:
     unhealthy = []
     for pod in get("pods"):
         meta, status = pod["metadata"], pod.get("status", {})
-        if meta["namespace"] == "mlflow":
-            continue
         if status.get("phase") == "Succeeded" and any(
             owner["kind"] == "Job" for owner in meta.get("ownerReferences", [])
         ):
@@ -32,7 +30,7 @@ while True:
 
 print("=== Nodes ===", flush=True)
 subprocess.run(["k3s", "kubectl", "get", "nodes", "-o", "wide"], check=True)
-print("=== Pods not Ready (MLflow excluded) ===", flush=True)
+print("=== Pods not Ready ===", flush=True)
 print("\n".join(unhealthy) if unhealthy else "None")
 print("=== Persistent volume claims ===", flush=True)
 subprocess.run(["k3s", "kubectl", "get", "pvc", "-A"], check=True)

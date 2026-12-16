@@ -33,8 +33,8 @@ The current upstream role also reapplies configuration and restarts the service
 when versions are equal. A successful playbook does not establish workload health.
 
 Run `setup/check-upgrade.py` on the server with sudo or a suitable kubeconfig. It
-checks pod readiness and reports volumes and ingress configuration. MLflow's
-pre-existing failure is excluded. Also verify application access and Argo CD sync.
+checks pod readiness and reports volumes and ingress configuration, including
+MLflow. Also verify application access and Argo CD sync.
 
 ## Backups
 
@@ -84,3 +84,9 @@ Argo CD `v3.5.7` (chart `10.11.7`) and cert-manager `v1.21.3`.
 The user chose to remain on Kubernetes 1.36 until cert-manager documents support
 for 1.37. Argo CD retains label-based tracking; the MetalLB Application preserves
 its controller-generated BGPPeer webhook CA bundle.
+
+MLflow's PostgreSQL volume was subsequently recreated with permission to discard
+its data. Its GitOps Application preserves the generated database Secret during
+reconciliation to prevent password drift, and pins the PostgreSQL image. Database
+access, authenticated tracking, metric logging, artifact upload/download and ingress
+routing were verified after the repair. MLflow is included in the health gates.

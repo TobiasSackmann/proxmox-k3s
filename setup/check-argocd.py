@@ -41,8 +41,6 @@ while True:
     unhealthy = []
     for app in get("applications", "-n", "argocd")["items"]:
         name, status = app["metadata"]["name"], app.get("status", {})
-        if name == "mlflow":
-            continue
         sync = status.get("sync", {}).get("status")
         health = status.get("health", {}).get("status")
         if sync != "Synced" or health != "Healthy":
@@ -56,4 +54,4 @@ print("Resource tracking:", get("configmap", "argocd-cm", "-n", "argocd").get("d
     "application.resourceTrackingMethod", "<default>"))
 if unhealthy:
     raise SystemExit("GitOps recovery incomplete: " + "; ".join(unhealthy))
-print("Argo CD", version, "and all applications except MLflow are healthy and synced.")
+print("Argo CD", version, "and all applications are healthy and synced.")
