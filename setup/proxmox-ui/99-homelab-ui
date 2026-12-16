@@ -1,0 +1,3 @@
+// Reapply the explicitly requested cosmetic modal patch after package upgrades.
+// A changed upstream pattern leaves the UI unmodified and does not fail APT.
+DPkg::Post-Invoke { "/usr/local/sbin/hide-subscription-notice.py || true"; };
