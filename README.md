@@ -75,11 +75,12 @@ MetalLB owns LoadBalancer addresses. Disable K3s's built-in ServiceLB through
 `server_config_yaml: {disable: [servicelb]}` in the inventory so the two controllers
 do not compete. The inventory template includes this setting.
 
-The current LAN is `192.168.2.0/24`. The Speedport still assigns DHCP addresses
-from `192.168.2.30` through `192.168.2.230`. MetalLB uses `192.168.2.240-248`,
+The current LAN is `192.168.2.0/24`. Pi-hole now assigns DHCP addresses
+from `192.168.2.150` through `192.168.2.230`; Speedport IPv4 DHCP is disabled. MetalLB uses `192.168.2.240-248`,
 with Traefik ingress on `192.168.2.240`. The dedicated Raspberry Pi 4 hosts
 Pi-hole outside K3s at the static address `192.168.2.249`; its Ansible
-provisioning is in `TobiasSackmann/pihole-dhcp`. Pi-hole DHCP is not yet enabled.
+provisioning is in `TobiasSackmann/pihole-dhcp`. Known server addresses are preserved with DHCP reservations. IPv6 DNS and
+client lease renewal still require verification.
 MetalLB, Traefik's HelmChartConfig, the HTTPS route to the external Pi and
 ExternalDNS are managed in `argocd-app`. ExternalDNS automatically provisions
 ingress DNS names in Pi-hole. The FRITZ!Box supplies WLAN and DECT.
