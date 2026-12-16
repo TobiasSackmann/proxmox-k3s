@@ -2,7 +2,7 @@
 
 The existing Proxmox node was not reachable through IPv4 because it retained static `192.168.178.36/24`, gateway `192.168.178.1`, and DNS `192.168.178.32` from the former LAN. It was discovered via IPv6 link-local `fe80::428d:5cff:fee4:e39f`, MAC `40:8d:5c:e4:e3:9f`. Its SSH key was verified against the saved old IPv4 identity before making changes.
 
-At network recovery, the host named `proxmox` ran PVE 8.2.4 on an i5-6500 with 16 GB RAM. It is standalone: no Corosync cluster configuration exists. That recovery did not start or reconfigure guests, and Terraform was not applied. Subsequent [maintenance](proxmox-maintenance.md) upgraded it to PVE 9.3.1, disabled the old k3s guest's automatic startup, and added a dedicated development VM.
+The host is named `proxmox`, running PVE 8.2.4 on an i5-6500 with 16 GB RAM. It is standalone: no Corosync cluster configuration exists. VM 100 (`k3s`) and template 9000 (`ubuntu2204-ci`) were stopped and remain stopped. No guest was started or reconfigured; Terraform was not applied.
 
 Management now uses static **192.168.2.10/24** on `vmbr0`, gateway **192.168.2.1**, DNS **192.168.2.249**, search domain `home.arpa`. Three ARP probes found no conflict before assignment. The new address is outside the current DHCP pool `.150–.230`, the retained old DHCP range `.30–.149` and MetalLB `.240–.248`. The physical NIC and existing OVS `vmbr10` bridge topology were preserved. Short node hostname remains `proxmox`; `/etc/hosts` resolves the new address as `proxmox.home.arpa` and keeps the old FQDN as an alias.
 
